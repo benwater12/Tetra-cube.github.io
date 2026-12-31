@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 
 <head>
     <meta charset="utf-8">
-    <title>Statblock printer</title>
+    <title>怪物數據卡批次列印</title>
     <link rel="shortcut icon" type="image/x-icon" href="dndimages/favicon.ico" />
     <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="css/statblock-style.css">
@@ -24,46 +24,44 @@
     <div id="dragndrop-overlay" class="hidden">
         <div>
             <span class="fa fa-sign-in-alt fa-rotate-90"></span><br>
-            Drop here
+            拖曳檔案至此處
         </div>
     </div>
     <div class="container" style="text-align: center;">
         <div class="content">
-            <a href="dnd-statblock.html"><img class="statblock-image" src="dndimages/edit-icon.png">&nbsp;Back to the
-                Statblock editor</a>
-            <h1>Statblock printer</h1>
-            <p>Print multiple statblocks on one sheet of paper.</p>
+            <a href="dnd-statblock.html"><img class="statblock-image" src="dndimages/edit-icon.png">&nbsp;返回怪物數據卡編輯器</a>
+            <h1>怪物數據卡批次列印</h1>
+            <p>將多張怪物數據卡排版在同一張紙上列印。</p>
 
-            <button onclick="$('#file-upload').click()">Load Statblock(s)...</button> or drag & drop
+            <button onclick="$('#file-upload').click()">載入數據卡檔案...</button> 或直接拖曳至此
             <input id="file-upload" type="file" onChange="addStatblock()" hidden multiple/>
-            <div id="monster-select-form">SRD/Tome of Beasts statblocks: 
+            <div id="monster-select-form">SRD／Tome of Beasts 範本：
                 <select id="monster-select">
-                    <option value="">-Select-</option>
+                    <option value="">-請選擇-</option>
                 </select> 
-                <button type="button" id="monster-select-button" onclick="loadPreset()">Add</button>
+                <button type="button" id="monster-select-button" onclick="loadPreset()">加入</button>
             </div>
             <div style="text-align: left; padding-bottom: 25px;">
-                <h3>Included statblocks:</h3>
+                <h3>已加入的數據卡：</h3>
                 <ul id="statblocks-list"></ul>
             </div>
-            <h3>Preview</h3>
-            <p><b><i>Note:</i></b> This preview doesn't depict the scale or page layout of the actual print result. Use the
-                scale option of your browser's print dialog after pressing "Print".</p>
-            <p><b><i>Hint:</i></b> You can toggle the background graphics of the statblocks in your browser's print dialog.
+            <h3>列印預覽</h3>
+            <p><b><i>注意：</i></b>此預覽不代表實際列印比例與分頁版面。按下「列印」後，請在瀏覽器的列印對話框中調整縮放比例。</p>
+            <p><b><i>提示：</i></b>你可以在瀏覽器的列印對話框中切換是否列印「背景圖形」。
             </p>
             <div id="print-options">
                 <input id="monochrome-print-input" type="checkbox" onchange="refresh()">
-                <label for="monochrome-print-input">Monochrome statblocks</label>
+                <label for="monochrome-print-input">黑白模式列印</label>
                 <br>
                 <input id="save-paper-input" type="checkbox" checked onchange="refresh()">
-                <label for="save-paper-input">Align two adjacent single-column statblocks next to each other</label>
+                <label for="save-paper-input">將兩張相鄰的單欄數據卡並排排列（省紙）</label>
                 <br>
                 <input id="print-margin-check-input" type="checkbox" checked onchange="refresh()">
-                <label for="print-margin-check-input">Margin between the statblocks: </label>
+                <label for="print-margin-check-input">數據卡之間的間距：</label>
                 <input id="print-margin-input" type="text" value="0.2in" onchange="refresh()">
-                <span class="tooltip">?<span class="tooltiptext">All CSS units like "cm", "mm", "in", "pt", "px"... are supported.<br>See <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length#absolute_length_units" target="_blank">mdn web docs <span class="fa fa-external-link-alt fa-sm"></span></a> for full reference.</span></span>
+                <span class="tooltip">?<span class="tooltiptext">支援所有 CSS 長度單位，例如 "cm"、"mm"、"in"、"pt"、"px"。<br>詳見 <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/length#absolute_length_units" target="_blank">MDN 文件 <span class="fa fa-external-link-alt fa-sm"></span></a>。</span></span>
                 <br>
-                <button onclick="printBlocks()">Print</button>
+                <button onclick="printBlocks()">列印</button>
             </div>
             <div id="print-preview-page">
                 <div id="print-preview">

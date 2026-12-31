@@ -75,6 +75,185 @@ const MYTHIC = "MYTHIC"
 const REGIONAL = "REGIONAL"
 const LAIR = "LAIR"
 
+// Display-only Traditional Chinese (zh-Hant) localization map.
+// Never mutates `mon` state or `.monster` JSON serialization.
+var DisplayI18n = {
+    sizes: {
+        "tiny": "微型",
+        "small": "小型",
+        "medium": "中型",
+        "large": "大型",
+        "huge": "巨型",
+        "gargantuan": "超巨型"
+    },
+    types: {
+        "aberration": "異怪",
+        "beast": "野獸",
+        "celestial": "天界生物",
+        "construct": "構裝體",
+        "dragon": "龍類",
+        "elemental": "元素生物",
+        "fey": "精類",
+        "fiend": "邪魔",
+        "giant": "巨人",
+        "humanoid": "類人生物",
+        "monstrosity": "怪獸",
+        "ooze": "泥怪",
+        "plant": "植物",
+        "undead": "不死生物"
+    },
+    alignments: {
+        "any alignment": "任意陣營",
+        "unaligned": "無陣營",
+        "lawful good": "守序善良",
+        "neutral good": "中立善良",
+        "chaotic good": "混亂善良",
+        "lawful neutral": "守序中立",
+        "neutral": "絕對中立",
+        "true neutral": "絕對中立",
+        "chaotic neutral": "混亂中立",
+        "lawful evil": "守序邪惡",
+        "neutral evil": "中立邪惡",
+        "chaotic evil": "混亂邪惡",
+        "any non-good alignment": "任意非善良陣營",
+        "any non-lawful alignment": "任意非守序陣營",
+        "any chaotic alignment": "任意混亂陣營",
+        "any evil alignment": "任意邪惡陣營",
+        "any good alignment": "任意善良陣營"
+    },
+    armors: {
+        "none": "無",
+        "natural armor": "天生護甲",
+        "mage armor": "法師護甲",
+        "padded armor": "布甲",
+        "leather armor": "皮甲",
+        "studded leather": "鑲釘皮甲",
+        "hide armor": "獸皮甲",
+        "chain shirt": "鏈甲衫",
+        "scale mail": "鱗甲",
+        "breastplate": "胸甲",
+        "half plate": "半身板甲",
+        "ring mail": "環甲",
+        "chain mail": "鏈甲",
+        "splint": "板條甲",
+        "plate": "全身板甲"
+    },
+    stats: {
+        "str": "力量",
+        "dex": "敏捷",
+        "con": "體質",
+        "int": "智力",
+        "wis": "感知",
+        "cha": "魅力"
+    },
+    skills: {
+        "acrobatics": "特技",
+        "animal handling": "馴獸",
+        "arcana": "奧秘",
+        "athletics": "運動",
+        "deception": "欺瞞",
+        "history": "歷史",
+        "insight": "洞悉",
+        "intimidation": "威嚇",
+        "investigation": "調查",
+        "medicine": "醫藥",
+        "nature": "自然",
+        "perception": "察覺",
+        "performance": "表演",
+        "persuasion": "說服",
+        "religion": "宗教",
+        "sleight of hand": "巧手",
+        "stealth": "隱匿",
+        "survival": "求生"
+    },
+    conditions: {
+        "blinded": "目盲",
+        "charmed": "魅惑",
+        "deafened": "耳聾",
+        "exhaustion": "力竭",
+        "frightened": "恐慌",
+        "grappled": "擒抱",
+        "incapacitated": "失能",
+        "invisible": "隱形",
+        "paralyzed": "麻痺",
+        "petrified": "石化",
+        "poisoned": "中毒",
+        "prone": "倒地",
+        "restrained": "束縛",
+        "stunned": "震懾",
+        "unconscious": "昏迷"
+    },
+    damages: {
+        "acid": "強酸",
+        "bludgeoning": "鈍擊",
+        "cold": "冷凍",
+        "fire": "火焰",
+        "force": "力場",
+        "lightning": "閃電",
+        "necrotic": "暗蝕",
+        "piercing": "穿刺",
+        "poison": "毒素",
+        "psychic": "心靈",
+        "radiant": "光耀",
+        "slashing": "揮砍",
+        "thunder": "雷鳴",
+        "bludgeoning, piercing, and slashing from nonmagical attacks": "非魔法攻擊造成的鈍擊、穿刺與揮砍傷害",
+        "bludgeoning, piercing, and slashing from nonmagical attacks that aren't silvered": "非銀質非魔法攻擊造成的鈍擊、穿刺與揮砍傷害",
+        "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine": "非精金非魔法攻擊造成的鈍擊、穿刺與揮砍傷害"
+    },
+    languages: {
+        "all": "全部語言",
+        "abyssal": "深淵語",
+        "aquan": "水族語",
+        "auran": "氣族語",
+        "celestial": "天界語",
+        "common": "通用語",
+        "deep speech": "深潛語",
+        "draconic": "龍語",
+        "dwarvish": "矮人語",
+        "elvish": "精靈語",
+        "giant": "巨人語",
+        "gnomish": "地侏語",
+        "goblin": "哥布林語",
+        "halfling": "半身人語",
+        "ignan": "火族語",
+        "infernal": "煉獄語",
+        "orc": "獸人語",
+        "primordial": "原初語",
+        "sylvan": "木族語",
+        "terran": "土族語",
+        "undercommon": "地底通用語"
+    },
+    notes: {
+        " (ex)": "（專精）",
+        " (vulnerable)": "（易傷）",
+        " (resistant)": "（抗性）",
+        " (immune)": "（免疫）"
+    },
+    understandsBut: {
+        "can't speak": "無法說話"
+    },
+    Lookup: function (map, value, fallback) {
+        if (typeof value != "string") return value;
+        let key = value.trim().toLowerCase();
+        if (map.hasOwnProperty(key)) return map[key];
+        return fallback !== undefined ? fallback : value;
+    },
+    TranslateNote: function (note) {
+        if (typeof note != "string" || note.length == 0) return note;
+        let key = note.toLowerCase();
+        if (this.notes.hasOwnProperty(key)) return this.notes[key];
+        return note;
+    },
+    FormatCreatureType: function (targetMon) {
+        let sizeText = this.Lookup(this.sizes, StringFunctions.RemoveHtmlTags(targetMon.size), StringFunctions.RemoveHtmlTags(targetMon.size)),
+            typeText = this.Lookup(this.types, StringFunctions.RemoveHtmlTags(targetMon.type), StringFunctions.RemoveHtmlTags(targetMon.type)),
+            tagText = targetMon.tag ? "（" + StringFunctions.RemoveHtmlTags(targetMon.tag) + "）" : "",
+            alignText = this.Lookup(this.alignments, StringFunctions.RemoveHtmlTags(targetMon.alignment), StringFunctions.RemoveHtmlTags(targetMon.alignment));
+        return sizeText + typeText + tagText + (alignText ? "，" + alignText : "");
+    }
+};
+
 // Save function
 var TrySaveFile = () => {
     SavedData.SaveToFile();
@@ -183,8 +362,7 @@ function UpdateStatblock(moveSeparationPoint, monOverride) {
 
     // Name and type
     $("#monster-name").html(StringFunctions.RemoveHtmlTags(mon.name));
-    $("#monster-type").html(StringFunctions.StringCapitalize(StringFunctions.RemoveHtmlTags(mon.size) + " " + mon.type +
-        (mon.tag == "" ? ", " : " (" + mon.tag + "), ") + mon.alignment));
+    $("#monster-type").html(DisplayI18n.FormatCreatureType(mon));
 
     // Armor Class
     $("#armor-class").html(StringFunctions.FormatString(StringFunctions.RemoveHtmlTags(StringFunctions.GetArmorData())));
@@ -227,27 +405,27 @@ function UpdateStatblock(moveSeparationPoint, monOverride) {
     let traitsHTML = [];
 
     if (mon.abilities.length > 0) AddToTraitList(traitsHTML, mon.abilities);
-    if (mon.actions.length > 0) AddToTraitList(traitsHTML, mon.actions, "<h3>Actions</h3>");
-    if (mon.bonusActions.length > 0) AddToTraitList(traitsHTML, mon.bonusActions, "<h3>Bonus Actions</h3>");
-    if (mon.reactions.length > 0) AddToTraitList(traitsHTML, mon.reactions, "<h3>Reactions</h3>");
+    if (mon.actions.length > 0) AddToTraitList(traitsHTML, mon.actions, "<h3>動作</h3>");
+    if (mon.bonusActions.length > 0) AddToTraitList(traitsHTML, mon.bonusActions, "<h3>附贈動作</h3>");
+    if (mon.reactions.length > 0) AddToTraitList(traitsHTML, mon.reactions, "<h3>反應</h3>");
     if (mon.isLegendary && (mon.legendaries.length > 0 || mon.legendariesDescription.length > 0))
         AddToTraitList(traitsHTML, mon.legendaries, mon.legendariesDescription == "" ?
-            "<h3>Legendary Actions</h3><div class='property-block'></div>" :
-            ["<h3>Legendary Actions</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.legendariesDescription))), "</div></br>"], true);
+            "<h3>傳奇動作</h3><div class='property-block'></div>" :
+            ["<h3>傳奇動作</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.legendariesDescription))), "</div></br>"], true);
     if (mon.isMythic && mon.isLegendary && (mon.mythics.length > 0 || mon.mythicDescription.length > 0))
         AddToTraitList(traitsHTML, mon.mythics, mon.mythicDescription == "" ?
-            "<h3>Mythic Actions</h3><div class='property-block'></div>" :
-            ["<h3>Mythic Actions</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.mythicDescription))), "</div></br>"], true);    
+            "<h3>神話動作</h3><div class='property-block'></div>" :
+            ["<h3>神話動作</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.mythicDescription))), "</div></br>"], true);    
     if (mon.isLair && mon.isLegendary && (mon.lairs.length > 0 || mon.lairDescription.length > 0 || mon.lairDescriptionEnd.length > 0)) {
         AddToTraitList(traitsHTML, mon.lairs, mon.lairDescription == "" ?
-            "<h3>Lair Actions</h3><div class='property-block'></div>" :
-            ["<h3>Lair Actions</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.lairDescription))), "</div></br><ul>"], false, true);
+            "<h3>巢穴動作</h3><div class='property-block'></div>" :
+            ["<h3>巢穴動作</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.lairDescription))), "</div></br><ul>"], false, true);
         traitsHTML.push("</ul>" + StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.lairDescriptionEnd))));
     }
     if (mon.isRegional && mon.isLegendary && (mon.regionals.length > 0 || mon.regionalDescription.length > 0 || mon.regionalDescriptionEnd.length > 0)) {
         AddToTraitList(traitsHTML, mon.regionals, mon.regionalDescription == "" ?
-            "<h3>Regional Effects</h3><div class='property-block'></div>" :
-            ["<h3>Regional Effects</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.regionalDescription))), "</div></br><ul>"], false, true);
+            "<h3>區域效應</h3><div class='property-block'></div>" :
+            ["<h3>區域效應</h3><div class='property-block'>", StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.regionalDescription))), "</div></br><ul>"], false, true);
         traitsHTML.push("</ul>" + StringFunctions.FormatString(ReplaceTags(StringFunctions.RemoveHtmlTags(mon.regionalDescriptionEnd))));
     }
 
@@ -447,11 +625,11 @@ function BuildMarkdown(isV3Markdown) {
 
     markdownLines.push(
         `## ${mon.name}`,
-        `*${StringFunctions.StringCapitalize(mon.size)} ${mon.type}${mon.tag != "" ? ` (${mon.tag})`  : ""}, ${mon.alignment}*`,
+        `*${DisplayI18n.FormatCreatureType(mon)}*`,
         `___`,
-        PrintMarkdownProperty(isV3Markdown, "Armor Class", StringFunctions.FormatString(StringFunctions.GetArmorData())),
-        PrintMarkdownProperty(isV3Markdown, "Hit Points", StringFunctions.GetHP()), 
-        PrintMarkdownProperty(isV3Markdown, "Speed", StringFunctions.GetSpeed()),
+        PrintMarkdownProperty(isV3Markdown, "護甲等級", StringFunctions.FormatString(StringFunctions.GetArmorData())),
+        PrintMarkdownProperty(isV3Markdown, "生命值", StringFunctions.GetHP()), 
+        PrintMarkdownProperty(isV3Markdown, "速度", StringFunctions.GetSpeed()),
         `___`);
     AddMarkdownAttributesTable(markdownLines);
     markdownLines.push("___");
@@ -462,23 +640,23 @@ function BuildMarkdown(isV3Markdown) {
         markdownLines.push(
             PrintMarkdownProperty(isV3Markdown, 
             propertiesDisplayArr[index].name, 
-            Array.isArray(propertiesDisplayArr[index].arr) ? propertiesDisplayArr[index].arr.join(", ") : propertiesDisplayArr[index].arr));
+            Array.isArray(propertiesDisplayArr[index].arr) ? propertiesDisplayArr[index].arr.join("，") : propertiesDisplayArr[index].arr));
     }
 
     markdownLines.push(
-        PrintMarkdownProperty(isV3Markdown, "Challenge", mon.cr == "*" ? mon.customCr : `${mon.cr} (${data.crs[mon.cr].xp} XP)`),
+        PrintMarkdownProperty(isV3Markdown, "挑戰等級", mon.cr == "*" ? mon.customCr : `${mon.cr} (${data.crs[mon.cr].xp} XP)`),
         "___");
 
     AddMarkdownTraitSection(markdownLines, isV3Markdown, null, mon.abilities);
-    AddMarkdownTraitSection(markdownLines, isV3Markdown, "Actions", mon.actions);
-    AddMarkdownTraitSection(markdownLines, isV3Markdown, "Bonus Actions", mon.bonusActions);
-    AddMarkdownTraitSection(markdownLines, isV3Markdown, "Reactions", mon.reactions);
+    AddMarkdownTraitSection(markdownLines, isV3Markdown, "動作", mon.actions);
+    AddMarkdownTraitSection(markdownLines, isV3Markdown, "附贈動作", mon.bonusActions);
+    AddMarkdownTraitSection(markdownLines, isV3Markdown, "反應", mon.reactions);
 
     if (mon.isLegendary) {
-        AddMarkdownTraitSection(markdownLines, isV3Markdown, "Legendary Actions", mon.legendaries, mon.legendariesDescription, null, LEGENDARY);
-        if (mon.isMythic) AddMarkdownTraitSection(markdownLines, isV3Markdown, "Mythic Actions", mon.mythics, mon.mythicDescription, null, MYTHIC);
-        if (mon.isLair) AddMarkdownTraitSection(markdownLines, isV3Markdown, "Lair Actions", mon.lairs, mon.lairDescription, mon.lairDescriptionEnd, LAIR);
-        if (mon.isRegional) AddMarkdownTraitSection(markdownLines, isV3Markdown, "Regional Effects", mon.regionals, mon.regionalDescription, mon.regionalDescriptionEnd, REGIONAL);
+        AddMarkdownTraitSection(markdownLines, isV3Markdown, "傳奇動作", mon.legendaries, mon.legendariesDescription, null, LEGENDARY);
+        if (mon.isMythic) AddMarkdownTraitSection(markdownLines, isV3Markdown, "神話動作", mon.mythics, mon.mythicDescription, null, MYTHIC);
+        if (mon.isLair) AddMarkdownTraitSection(markdownLines, isV3Markdown, "巢穴動作", mon.lairs, mon.lairDescription, mon.lairDescriptionEnd, LAIR);
+        if (mon.isRegional) AddMarkdownTraitSection(markdownLines, isV3Markdown, "區域效應", mon.regionals, mon.regionalDescription, mon.regionalDescriptionEnd, REGIONAL);
     }
 
     if (isV3Markdown) {
@@ -503,7 +681,7 @@ function PrintMarkdownProperty(isV3Markdown, name, value) {
 
 function AddMarkdownAttributesTable(markdown) {
     markdown.push(
-        `|STR|DEX|CON|INT|WIS|CHA|`,
+        `|力量|敏捷|體質|智力|感知|魅力|`,
         `|:---:|:---:|:---:|:---:|:---:|:---:|`,
         `|${mon.strPoints} (${StringFunctions.BonusFormat(MathFunctions.PointsToBonus(mon.strPoints))})|` +
         `${mon.dexPoints} (${StringFunctions.BonusFormat(MathFunctions.PointsToBonus(mon.dexPoints))})|` +
@@ -789,7 +967,7 @@ var FormFunctions = {
         }
         else {
             $("#prof-bonus").show();
-            $("#prof-bonus").html("(Proficiency Bonus: +" + StringFunctions.RemoveHtmlTags(CrFunctions.GetProf()) + ")");
+            $("#prof-bonus").html("（熟練加值：+" + StringFunctions.RemoveHtmlTags(CrFunctions.GetProf()) + "）");
             $("#custom-cr").hide();
         }
     },
@@ -852,22 +1030,29 @@ var FormFunctions = {
             arrElement = "#" + arrName + "-input-list";
         for (let index = 0; index < arr.length; index++) {
             let element = arr[index],
-                elementName = capitalize ? StringFunctions.StringCapitalize(element.name) : element.name,
-                note = element.hasOwnProperty("note") ? element.note : "";
+                rawName = element.name,
+                displayMap = arrName == "sthrows" ? DisplayI18n.stats :
+                    arrName == "skills" ? DisplayI18n.skills :
+                    arrName == "conditions" ? DisplayI18n.conditions :
+                    arrName == "damage" ? DisplayI18n.damages :
+                    arrName == "languages" ? DisplayI18n.languages : null,
+                fallbackName = capitalize ? StringFunctions.StringCapitalize(rawName) : rawName,
+                elementName = displayMap ? DisplayI18n.Lookup(displayMap, rawName, fallbackName) : fallbackName,
+                note = element.hasOwnProperty("note") ? DisplayI18n.TranslateNote(element.note) : "";
 
             if (arrName == "languages") {
-                content = "<b>" + StringFunctions.FormatString(elementName + note, false) + (element.speaks || element.speaks == undefined ? "" : " (understands)") + "</b>";
+                content = "<b>" + StringFunctions.FormatString(elementName + note, false) + (element.speaks || element.speaks == undefined ? "" : "（能理解）") + "</b>";
             }
             else
                 content = "<b>" + StringFunctions.FormatString(elementName + note, false) + (element.hasOwnProperty("desc") ?
-                    ":</b> " + StringFunctions.FormatString(element.desc, isBlock) : "</b>");
+                    "：</b> " + StringFunctions.FormatString(element.desc, isBlock) : "</b>");
 
             let functionArgs = arrName + "\", " + index + ", " + capitalize + ", " + isBlock,
-                imageHTML = "<img class='statblock-image' src='dndimages/x-icon.png' alt='Remove' title='Remove' onclick='FormFunctions.RemoveDisplayListItem(\"" + functionArgs + ")'>";
+                imageHTML = "<img class='statblock-image' src='dndimages/x-icon.png' alt='移除' title='移除' onclick='FormFunctions.RemoveDisplayListItem(\"" + functionArgs + ")'>";
             if (isBlock)
-                imageHTML += " <img class='statblock-image' src='dndimages/edit-icon.png' alt='Edit' title='Edit' onclick='FormFunctions.EditDisplayListItem(\"" + functionArgs + ")'>" +
-                    " <img class='statblock-image' src='dndimages/up-icon.png' alt='Up' title='Up' onclick='FormFunctions.SwapDisplayListItem(\"" + arrName + "\", " + index + ", -1)'>" +
-                    " <img class='statblock-image' src='dndimages/down-icon.png' alt='Down' title='Down' onclick='FormFunctions.SwapDisplayListItem(\"" + arrName + "\", " + index + ", 1)'>";
+                imageHTML += " <img class='statblock-image' src='dndimages/edit-icon.png' alt='編輯' title='編輯' onclick='FormFunctions.EditDisplayListItem(\"" + functionArgs + ")'>" +
+                    " <img class='statblock-image' src='dndimages/up-icon.png' alt='上移' title='上移' onclick='FormFunctions.SwapDisplayListItem(\"" + arrName + "\", " + index + ", -1)'>" +
+                    " <img class='statblock-image' src='dndimages/down-icon.png' alt='下移' title='下移' onclick='FormFunctions.SwapDisplayListItem(\"" + arrName + "\", " + index + ", 1)'>";
             displayArr.push("<li> " + imageHTML + " " + content + "</li>");
         }
         $(arrElement).html(displayArr.join(""));
@@ -911,7 +1096,7 @@ var FormFunctions = {
     // Initialize Forms
     InitForms: function () {
         let dropdownBuffer = [
-            "<option value=*>Custom CR</option>",
+            "<option value=*>自訂挑戰等級</option>",
             "<option value=0>0 (", data.crs["0"].xp, " XP)</option>",
             "<option value=1/8>1/8 (", data.crs["1/8"].xp, " XP)</option>",
             "<option value=1/4>1/4 (", data.crs["1/4"].xp, " XP)</option>",
@@ -1659,18 +1844,19 @@ var StringFunctions = {
             return mon.otherArmorDesc;
         if (mon.armorName == "mage armor") {
             let mageAC = MathFunctions.GetAC(mon.armorName);
-            return mageAC + " (" + (mon.shieldBonus > 0 ? "shield, " : "") + (mageAC + 3) + " with _mage armor_)";
+            return mageAC + "（" + (mon.shieldBonus > 0 ? "盾牌，" : "") + "使用_法師護甲_時為 " + (mageAC + 3) + "）";
         }
         if (mon.armorName == "none")
-            return MathFunctions.GetAC(mon.armorName) + (mon.shieldBonus > 0 ? " (shield)" : "");
+            return MathFunctions.GetAC(mon.armorName) + (mon.shieldBonus > 0 ? "（盾牌）" : "");
         return this.GetArmorString(mon.armorName, MathFunctions.GetAC(mon.armorName));
     },
 
     // Add a shield to the string if the monster has one
     GetArmorString: function (name, ac) {
+        let armorDisplay = DisplayI18n.Lookup(DisplayI18n.armors, name, name);
         if (mon.shieldBonus > 0)
-            return ac + " (" + name + ", shield)";
-        return ac + " (" + name + ")"
+            return ac + "（" + armorDisplay + "，盾牌）";
+        return ac + "（" + armorDisplay + "）";
     },
 
     // Get the string displayed for the monster's HP
@@ -1690,28 +1876,28 @@ var StringFunctions = {
     GetSpeed: function () {
         if (mon.customSpeed)
             return mon.speedDesc;
-        let speedsDisplayArr = [mon.speed + " ft."];
-        if (mon.burrowSpeed > 0) speedsDisplayArr.push("burrow " + mon.burrowSpeed + " ft.");
-        if (mon.climbSpeed > 0) speedsDisplayArr.push("climb " + mon.climbSpeed + " ft.");
-        if (mon.flySpeed > 0) speedsDisplayArr.push("fly " + mon.flySpeed + " ft." + (mon.hover ? " (hover)" : ""));
-        if (mon.swimSpeed > 0) speedsDisplayArr.push("swim " + mon.swimSpeed + " ft.");
-        return speedsDisplayArr.join(", ")
+        let speedsDisplayArr = [mon.speed + " 呎"];
+        if (mon.burrowSpeed > 0) speedsDisplayArr.push("掘洞 " + mon.burrowSpeed + " 呎");
+        if (mon.climbSpeed > 0) speedsDisplayArr.push("攀爬 " + mon.climbSpeed + " 呎");
+        if (mon.flySpeed > 0) speedsDisplayArr.push("飛行 " + mon.flySpeed + " 呎" + (mon.hover ? "（懸停）" : ""));
+        if (mon.swimSpeed > 0) speedsDisplayArr.push("游泳 " + mon.swimSpeed + " 呎");
+        return speedsDisplayArr.join("，")
     },
 
     GetSenses: function () {
         let sensesDisplayArr = [];
-        if (mon.blindsight > 0) sensesDisplayArr.push("blindsight " + mon.blindsight + " ft." + (mon.blind ? " (blind beyond this radius)" : ""));
-        if (mon.darkvision > 0) sensesDisplayArr.push("darkvision " + mon.darkvision + " ft.");
-        if (mon.tremorsense > 0) sensesDisplayArr.push("tremorsense " + mon.tremorsense + " ft.");
-        if (mon.truesight > 0) sensesDisplayArr.push("truesight " + mon.truesight + " ft.");
+        if (mon.blindsight > 0) sensesDisplayArr.push("盲視 " + mon.blindsight + " 呎" + (mon.blind ? "（此範圍外目盲）" : ""));
+        if (mon.darkvision > 0) sensesDisplayArr.push("黑暗視覺 " + mon.darkvision + " 呎");
+        if (mon.tremorsense > 0) sensesDisplayArr.push("震顫感知 " + mon.tremorsense + " 呎");
+        if (mon.truesight > 0) sensesDisplayArr.push("真實視覺 " + mon.truesight + " 呎");
 
         // Passive Perception
         let ppData = ArrayFunctions.FindInList(mon.skills, "Perception"),
             pp = 10 + MathFunctions.PointsToBonus(mon.wisPoints);
         if (ppData != null)
             pp += CrFunctions.GetProf() * (ppData.hasOwnProperty("note") ? 2 : 1);
-        sensesDisplayArr.push("passive Perception " + pp);
-        return sensesDisplayArr.join(", ");
+        sensesDisplayArr.push("被動察覺 " + pp);
+        return sensesDisplayArr.join("，");
     },
 
     GetPropertiesDisplayArr: function () {
@@ -1727,13 +1913,13 @@ var StringFunctions = {
 
         // Saving Throws
         for (let index = 0; index < mon.sthrows.length; index++)
-            sthrowsDisplayArr.push(StringFunctions.StringCapitalize(mon.sthrows[index].name) + " " +
+            sthrowsDisplayArr.push(DisplayI18n.Lookup(DisplayI18n.stats, mon.sthrows[index].name, StringFunctions.StringCapitalize(mon.sthrows[index].name)) + " " +
                 StringFunctions.BonusFormat((MathFunctions.PointsToBonus(mon[mon.sthrows[index].name + "Points"]) + CrFunctions.GetProf())));
 
         // Skills
         for (let index = 0; index < mon.skills.length; index++) {
             let skillData = mon.skills[index];
-            skillsDisplayArr.push(StringFunctions.StringCapitalize(skillData.name) + " " +
+            skillsDisplayArr.push(DisplayI18n.Lookup(DisplayI18n.skills, skillData.name, StringFunctions.StringCapitalize(skillData.name)) + " " +
                 StringFunctions.BonusFormat(MathFunctions.PointsToBonus(mon[skillData.stat + "Points"]) + CrFunctions.GetProf() * (skillData.hasOwnProperty("note") ? 2 : 1)));
         }
 
@@ -1746,20 +1932,20 @@ var StringFunctions = {
             immuneDisplayArrSpecial = [];
         for (let index = 0; index < mon.damagetypes.length; index++) {
             let typeId = mon.damagetypes[index].type;
-            (typeId == "v" ? vulnerableDisplayArr : typeId == "i" ? immuneDisplayArr : resistantDisplayArr).push(mon.damagetypes[index].name)
+            (typeId == "v" ? vulnerableDisplayArr : typeId == "i" ? immuneDisplayArr : resistantDisplayArr).push(DisplayI18n.Lookup(DisplayI18n.damages, mon.damagetypes[index].name, mon.damagetypes[index].name));
         }
         for (let index = 0; index < mon.specialdamage.length; index++) {
             let typeId = mon.specialdamage[index].type,
                 arr = typeId == "v" ? vulnerableDisplayArrSpecial : typeId == "i" ? immuneDisplayArrSpecial : resistantDisplayArrSpecial;
-            arr.push(mon.specialdamage[index].name)
+            arr.push(DisplayI18n.Lookup(DisplayI18n.damages, mon.specialdamage[index].name, mon.specialdamage[index].name));
         }
-        vulnerableDisplayString = StringFunctions.ConcatUnlessEmpty(vulnerableDisplayArr.join(", "), vulnerableDisplayArrSpecial.join("; "), "; ").toLowerCase();
-        resistantDisplayString = StringFunctions.ConcatUnlessEmpty(resistantDisplayArr.join(", "), resistantDisplayArrSpecial.join("; "), "; ").toLowerCase();
-        immuneDisplayString = StringFunctions.ConcatUnlessEmpty(immuneDisplayArr.join(", "), immuneDisplayArrSpecial.join("; "), "; ").toLowerCase();
+        vulnerableDisplayString = StringFunctions.ConcatUnlessEmpty(vulnerableDisplayArr.join("、"), vulnerableDisplayArrSpecial.join("；"), "；");
+        resistantDisplayString = StringFunctions.ConcatUnlessEmpty(resistantDisplayArr.join("、"), resistantDisplayArrSpecial.join("；"), "；");
+        immuneDisplayString = StringFunctions.ConcatUnlessEmpty(immuneDisplayArr.join("、"), immuneDisplayArrSpecial.join("；"), "；");
 
         // Condition Immunities
         for (let index = 0; index < mon.conditions.length; index++)
-            conditionsDisplayArr.push(mon.conditions[index].name.toLowerCase());
+            conditionsDisplayArr.push(DisplayI18n.Lookup(DisplayI18n.conditions, mon.conditions[index].name, mon.conditions[index].name.toLowerCase()));
 
         // Senses
         sensesDisplayString = StringFunctions.GetSenses();
@@ -1769,32 +1955,24 @@ var StringFunctions = {
         for (let index = 0; index < mon.languages.length; index++) {
             let language = mon.languages[index];
             if (language.speaks || language.speaks == undefined)
-                speaksLanguages.push(language);
+                speaksLanguages.push(DisplayI18n.Lookup(DisplayI18n.languages, language.name, language.name));
             else
-                understandsLanguages.push(language);
+                understandsLanguages.push(DisplayI18n.Lookup(DisplayI18n.languages, language.name, language.name));
         }
-        for (let index = 0; index < speaksLanguages.length; index++)
-            languageDisplayArr.push(speaksLanguages[index].name);
+        if (speaksLanguages.length > 0)
+            languageDisplayArr.push(speaksLanguages.join("、"));
 
         if (understandsLanguages.length > 0) {
-            if (understandsLanguages.length > 1) {
-                if (understandsLanguages.length > 2) {
-                    languageDisplayArr.push("understands " + understandsLanguages[0].name);
-                    for (let index = 1; index < understandsLanguages.length; index++)
-                        languageDisplayArr.push(understandsLanguages[index].name);
-                    languageDisplayArr[languageDisplayArr.length - 1] = " and " + languageDisplayArr[languageDisplayArr.length - 1];
-                }
-                else
-                    languageDisplayArr.push("understands " + understandsLanguages[0].name + " and " + understandsLanguages[1].name);
+            let understandsText = "能理解" + understandsLanguages.join("、");
+            if (mon.understandsBut && mon.understandsBut.trim().length > 0) {
+                let butText = DisplayI18n.Lookup(DisplayI18n.understandsBut, mon.understandsBut, mon.understandsBut.trim());
+                understandsText += "，但" + butText;
             }
-            else
-                languageDisplayArr.push("understands " + understandsLanguages[0].name);
-            if (mon.understandsBut && mon.understandsBut.trim().length > 0)
-                languageDisplayArr[languageDisplayArr.length - 1] += " but " + mon.understandsBut.trim();
+            languageDisplayArr.push(understandsText);
         }
 
         if (mon.telepathy > 0)
-            languageDisplayArr.push("telepathy " + mon.telepathy + " ft.");
+            languageDisplayArr.push("心靈感應 " + mon.telepathy + " 呎");
         else if (languageDisplayArr.length == 0)
             languageDisplayArr.push("&mdash;");
 
@@ -1805,14 +1983,14 @@ var StringFunctions = {
                 "arr": arr
             })
         };
-        pushArr("Saving Throws", sthrowsDisplayArr);
-        pushArr("Skills", skillsDisplayArr);
-        pushArr("Damage Vulnerabilities", vulnerableDisplayString);
-        pushArr("Damage Resistances", resistantDisplayString);
-        pushArr("Damage Immunities", immuneDisplayString);
-        pushArr("Condition Immunities", conditionsDisplayArr);
-        pushArr("Senses", sensesDisplayString);
-        pushArr("Languages", languageDisplayArr);
+        pushArr("豁免", sthrowsDisplayArr);
+        pushArr("技能", skillsDisplayArr);
+        pushArr("傷害易傷", vulnerableDisplayString);
+        pushArr("傷害抗性", resistantDisplayString);
+        pushArr("傷害免疫", immuneDisplayString);
+        pushArr("狀態免疫", conditionsDisplayArr);
+        pushArr("感官", sensesDisplayString);
+        pushArr("語言", languageDisplayArr);
 
         return propertiesDisplayArr;
     },
@@ -1864,16 +2042,16 @@ var StringFunctions = {
     MakePropertyHTML: function (property, firstLine) {
         if (property.arr.length == 0) return "";
         let htmlClass = firstLine ? "property-line first" : "property-line",
-            arr = Array.isArray(property.arr) ? property.arr.join(", ") : property.arr;
+            arr = Array.isArray(property.arr) ? property.arr.join("，") : property.arr;
         return "<div class=\"" + htmlClass + "\"><div><h4>" + StringFunctions.RemoveHtmlTags(property.name) + "</h4> <p>" + StringFunctions.RemoveHtmlTags(this.FormatString(arr, false)) + "</p></div></div><!-- property line -->"
     },
 
     MakeTraitHTML: function (name, description) {
-        return "<div class=\"property-block\"><div><h4>" + StringFunctions.RemoveHtmlTags(name) + ".</h4><p> " + this.FormatString(StringFunctions.RemoveHtmlTags(description), true) + "</p></div></div> <!-- property block -->";
+        return "<div class=\"property-block\"><div><h4>" + StringFunctions.RemoveHtmlTags(name) + "。</h4><p> " + this.FormatString(StringFunctions.RemoveHtmlTags(description), true) + "</p></div></div> <!-- property block -->";
     },
 
     MakeTraitHTMLLegendary: function (name, description) {
-        return "<div class=\"property-block reverse-indent legendary\"><div><h4>" + StringFunctions.RemoveHtmlTags(name) + ".</h4><p> " + this.FormatString(StringFunctions.RemoveHtmlTags(description), true) + "</p></div></div> <!-- property block -->";
+        return "<div class=\"property-block reverse-indent legendary\"><div><h4>" + StringFunctions.RemoveHtmlTags(name) + "。</h4><p> " + this.FormatString(StringFunctions.RemoveHtmlTags(description), true) + "</p></div></div> <!-- property block -->";
     },
 
     MakeTraitHTMLLairRegional: function (name, description) {
@@ -1998,11 +2176,11 @@ $(function () {
             })
         })
             .fail(function () {
-                $("#monster-select-form").html("Unable to load Tome of Beasts monster presets.")
+                $("#monster-select-form").html("無法載入 Tome of Beasts 怪物範本。")
             });
     })
         .fail(function () {
-            $("#monster-select-form").html("Unable to load monster presets.")
+            $("#monster-select-form").html("無法載入線上怪物範本。")
         });
         
     if(window.location.toString().slice(-25) == "/dnd-statblock-print.html") return; // This script is also used by other pages -> execute the following only for the statblock generator page

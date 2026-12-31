@@ -7,23 +7,23 @@ const BLOCKTEMPLATE = `<div class="stat-block-container"> <!-- id="stat-block-wr
     <hr class="orange-border" />
     <div class="section-left">
         <div class="creature-heading">
-            <h1 id="monster-name">Monster</h1>
-            <h2 id="monster-type">Size, type, alignment</h2>
+            <h1 id="monster-name">怪物</h1>
+            <h2 id="monster-type">體型、生物類型、陣營</h2>
         </div> <!-- creature heading -->
         <svg height="5" width="100%" class="tapered-rule">
             <polyline points="0,0 400,2.5 0,5"></polyline>
         </svg>
         <div class="top-stats">
             <div class="property-line first">
-                <h4>Armor Class</h4>
+                <h4>護甲等級</h4>
                 <p id="armor-class"></p>
             </div> <!-- property line -->
             <div class="property-line">
-                <h4>Hit Points</h4>
+                <h4>生命值</h4>
                 <p id="hit-points"></p>
             </div> <!-- property line -->
             <div class="property-line last">
-                <h4>Speed</h4>
+                <h4>速度</h4>
                 <p id="speed"></p>
             </div> <!-- property line -->
             <svg height="5" width="100%" class="tapered-rule">
@@ -31,27 +31,27 @@ const BLOCKTEMPLATE = `<div class="stat-block-container"> <!-- id="stat-block-wr
             </svg>
             <div class="scores">
                 <div class="scores-strength">
-                    <h4>STR</h4>
+                    <h4>力量</h4>
                     <p id="strpts"></p>
                 </div> <!-- scores strength -->
                 <div class="scores-dexterity">
-                    <h4>DEX</h4>
+                    <h4>敏捷</h4>
                     <p id="dexpts"></p>
                 </div> <!-- scores dexterity -->
                 <div class="scores-constitution">
-                    <h4>CON</h4>
+                    <h4>體質</h4>
                     <p id="conpts"></p>
                 </div> <!-- scores constitution -->
                 <div class="scores-intelligence">
-                    <h4>INT</h4>
+                    <h4>智力</h4>
                     <p id="intpts"></p>
                 </div> <!-- scores intelligence -->
                 <div class="scores-wisdom">
-                    <h4>WIS</h4>
+                    <h4>感知</h4>
                     <p id="wispts"></p>
                 </div> <!-- scores wisdom -->
                 <div class="scores-charisma">
-                    <h4>CHA</h4>
+                    <h4>魅力</h4>
                     <p id="chapts"></p>
                 </div> <!-- scores charisma -->
             </div> <!-- scores -->
@@ -60,7 +60,7 @@ const BLOCKTEMPLATE = `<div class="stat-block-container"> <!-- id="stat-block-wr
             </svg>
             <div id="properties-list"></div>
             <div id="challenge-rating-line" class="property-line last">
-                <h4>Challenge</h4>
+                <h4>挑戰等級</h4>
                 <p id="challenge-rating"></p>
             </div> <!-- property line -->
         </div> <!-- top stats -->
@@ -138,7 +138,7 @@ function printBlocks() {
     printWindow.document.write(`<html>
         <head>
             <meta charset="utf-8"/>
-            <title>Statblock printer - RESULT</title>
+            <title>怪物數據卡批次列印 - 結果</title>
             <link rel="shortcut icon" type="image/x-icon" href="./dndimages/favicon.ico" />
             <link rel="stylesheet" type="text/css" href="css/statblock-style.css">
             <link rel="stylesheet" type="text/css" href="css/libre-baskerville.css">
@@ -174,12 +174,12 @@ function refresh() {
         // Refresh statblock list
         statblocksList.append(
             `<li>
-                <i class="fa fa-arrow-up ${index == 0 ? 'disabled' : ''}" title="Up" onclick="${index>0 ? 'blockList.up($(this).parent())' : ''}"></i>
-                <i class="fa fa-arrow-down ${index + 1 == statblocks.length ? 'disabled' : ''}" title="Down" onclick="${index + 1 == statblocks.length ? '' : 'blockList.down($(this).parent())'}"></i>
-                <i class="fa fa-trash" title="Remove" onclick="blockList.remove($(this).parent())"></i>
-                <i class="fa fa-clone" title="Clone" onclick="blockList.clone($(this).parent())"></i>
-                <i class="fa fa-download" title="Download" onclick="blockList.download($(this).parent())"></i>
-                <b>${StringFunctions.RemoveHtmlTags(mon.name)}</b> <i>${StringFunctions.StringCapitalize(StringFunctions.RemoveHtmlTags(mon.size) + " " + mon.type + (mon.tag == "" ? ", " : " (" + mon.tag + "), ") + mon.alignment)}</i>
+                <i class="fa fa-arrow-up ${index == 0 ? 'disabled' : ''}" title="上移" onclick="${index>0 ? 'blockList.up($(this).parent())' : ''}"></i>
+                <i class="fa fa-arrow-down ${index + 1 == statblocks.length ? 'disabled' : ''}" title="下移" onclick="${index + 1 == statblocks.length ? '' : 'blockList.down($(this).parent())'}"></i>
+                <i class="fa fa-trash" title="移除" onclick="blockList.remove($(this).parent())"></i>
+                <i class="fa fa-clone" title="複製" onclick="blockList.clone($(this).parent())"></i>
+                <i class="fa fa-download" title="下載" onclick="blockList.download($(this).parent())"></i>
+                <b>${StringFunctions.RemoveHtmlTags(mon.name)}</b> <i>${DisplayI18n.FormatCreatureType(mon)}</i>
             </li>`
         );
 

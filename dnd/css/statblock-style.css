@@ -11,7 +11,7 @@
     background-image: url('../dndimages/statblockparch.jpg');
     padding: 10px 10px 20px;
     box-sizing: border-box;
-    font-family: 'Noto Sans', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
+    font-family: 'Noto Sans', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
 }
 
 .stat-block.wide {
@@ -82,7 +82,7 @@
 }
 
 .creature-heading h1 {
-    font-family: 'Libre Baskerville', 'Lora', 'Calisto MT', 'Bookman Old Style', Bookman, 'Goudy Old Style', Garamond, 'Hoefler Text', 'Bitstream Charter', Georgia, serif;
+    font-family: 'Libre Baskerville', 'Noto Serif TC', 'PMingLiU', 'Songti TC', 'Lora', 'Calisto MT', 'Bookman Old Style', Bookman, 'Goudy Old Style', Garamond, 'Hoefler Text', 'Bitstream Charter', Georgia, serif;
     color: #922610;
     font-size: 21px;
     line-height: 1.2em;
@@ -93,7 +93,7 @@
 }
 
 .creature-heading h2 {
-    font-family: 'Noto Sans', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
+    font-family: 'Noto Sans', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
     font-weight: normal;
     font-style: italic;
     font-size: 12px;
